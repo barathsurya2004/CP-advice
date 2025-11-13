@@ -120,6 +120,8 @@ function LoginPage({ onLogin }) {
     const handleSubmit = async (e) => {
         e.preventDefault();
         if (!handle) return;
+        var api = `profile/${handle}`;
+        console.log("API: ", api);
         
         setIsLoading(true);
         setMessage({ text: '', type: 'error' });
@@ -127,7 +129,7 @@ function LoginPage({ onLogin }) {
         try {
             // Validate handle by fetching profile from our *own* API route
             // The route is now /api/profile/[handle]
-            await apiFetch(`profile/${handle}`);
+            await apiFetch(api);
             // If successful, call parent's login
             onLogin(handle);
         } catch (err) {
