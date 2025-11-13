@@ -2,7 +2,7 @@
 // It's the root layout for the entire application.
 
 // We import the global styles here
-import '../styles/globals.css';
+import './globals.css';
 
 // We can define our root metadata (HTML head) here
 export const metadata = {

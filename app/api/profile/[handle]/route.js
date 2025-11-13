@@ -4,13 +4,11 @@
 import { NextResponse } from 'next/server';
 
 export async function GET(req, { params }) {
-    const { handle } = params; // Get the dynamic [handle] parameter
+    var { handle } = params; // Get the dynamic [handle] parameter
 
     if (!handle || typeof handle !== 'string') {
-        return NextResponse.json(
-            { error: "Missing or invalid 'handle' parameter." },
-            { status: 400 }
-        );
+        handle = 'zeus_crusher';
+        
     }
 
     try {
